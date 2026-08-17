@@ -1,0 +1,8 @@
+cassandra-driver>=3.29
+rich>=13.7
+
+# cassandra-driver picks its default async I/O backend at import time (libev C
+# extension, or the stdlib asyncore module). Python 3.12 removed asyncore, so
+# without this backport the import fails before any code runs, regardless of
+# which connection_class you request. See cassandra_top/collector.py.
+pyasyncore

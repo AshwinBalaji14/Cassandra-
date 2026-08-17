@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  cassandra:
+    image: cassandra:4.1
+    container_name: ${NODE_NAME}
+    hostname: ${NODE_NAME}
+    restart: unless-stopped
+
+    environment:
+      CASSANDRA_CLUSTER_NAME: DemoCluster
+      CASSANDRA_DC: dc1
+      CASSANDRA_RACK: rack1
+
+      # Seed node for the cluster (see .env)
+      CASSANDRA_SEEDS: ${SEED_IP}
+
+      # Let Cassandra bind to the container's IP
+      CASSANDRA_LISTEN_ADDRESS: auto
+      CASSANDRA_RPC_ADDRESS: 0.0.0.0
+
+      # Advertise this machine's LAN IP to the other nodes
+      CASSANDRA_BROADCAST_ADDRESS: ${BROADCAST_IP}
+      CASSANDRA_BROADCAST_RPC_ADDRESS: ${BROADCAST_IP}
+
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+
+    ports:
+      - "7000:7000"
+      - "7001:7001"
+      - "7199:7199"
+      - "9042:9042"
+
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+
+volumes:
+  cassandra-data:

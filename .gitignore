@@ -1,0 +1,11 @@
+# Real per-machine LAN IPs — never commit
+cluster/*/.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Demo captures that are large/binary (keep curated ones only)
+demo/raw/

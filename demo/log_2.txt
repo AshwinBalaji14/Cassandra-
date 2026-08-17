@@ -1,0 +1,37 @@
+
+D:\general_2\cassandra\cluster\node3-ashwin>docker exec -it cassandra3 cqlsh
+
+ATTENTION: All commands will be saved to history file: /root/.cassandra/cqlsh_history
+This may include sensitive information such as passwords.
+To disable history, use --disable-history or set 'disabled = true' in the [history] section of cqlshrc.
+See https://cassandra.apache.org/doc/latest/tools/cqlsh.html for more information.
+
+Connected to DemoCluster at 127.0.0.1:9042
+[cqlsh 6.1.0 | Cassandra 4.1.11 | CQL spec 3.4.6 | Native protocol v5]
+Use HELP for help.
+cqlsh> CREATE KEYSPACE iotWITH replication = {'class':'SimpleStrategy','replication_factor':3};USE iot;
+SyntaxException: line 1:24 mismatched input 'replication' expecting K_WITH (CREATE KEYSPACE iotWITH [replication]...)
+InvalidRequest: Error from server: code=2200 [Invalid query] message="Keyspace 'iot' does not exist"
+cqlsh> CREATE KEYSPACE iot WITH replication = {'class':'SimpleStrategy','replication_factor':3}; USE i
+ot;
+;
+exit
+OperationTimedOut: errors={'Connection defunct by heartbeat': 'Client request timeout. See Session.execute[_async](timeout)'}, last_host=127.0.0.1:9042
+^C
+cqlsh> 
+cqlsh> CREATE KEYSPACE iot
+   ... WITH replication = {'class':'SimpleStrategy','replication_factor':3};
+AlreadyExists: Keyspace 'iot' already exists
+cqlsh> USE iot;
+cqlsh:iot> CREATE TABLE sensor_readings (
+       ...   sensor_id TEXT,
+       ...   reading_time TIMESTAMP,
+       ...   temperature DOUBLE,
+       ...   humidity DOUBLE,
+       ...   PRIMARY KEY (sensor_id, reading_time)
+       ... ) WITH CLUSTERING ORDER BY (reading_time DESC);
+cqlsh:iot> 
+cqlsh:iot> INSERT INTO sensor_readings (sensor_id, reading_time, temperature, humidity)
+       ... VALUES ('A1', toTimestamp(now()), 22.5, 40.1);
+
+       

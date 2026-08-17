@@ -1,0 +1,253 @@
+D:\general_2\cassandra\cluster\node3-ashwin>docker exec -it cassandra3  nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address       Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.16.8.31   109.41 KiB  16      100.0%            87406085-dde2-4f10-975a-4573b44f543d  rack1
+UN  172.16.8.113  109.33 KiB  16      100.0%            f3d3a20a-0ec6-4b10-a113-b1cefafcd4c7  rack1
+
+
+D:\general_2\cassandra\cluster\node3-ashwin>docker exec -it cassandra3  nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address       Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.16.8.31   109.41 KiB  16      100.0%            87406085-dde2-4f10-975a-4573b44f543d  rack1
+UN  172.16.8.113  109.33 KiB  16      100.0%docker exec -it cassandra3  nodetool statuscd4c7  rack1
+Datacenter: dc1
+===============
+Status=Up/Downassandra\cluster\node3-ashwin>
+|/ State=Normal/Leaving/Joining/Moving
+--  Address       Load        Tokens  Owns (effective)  Host ID                               Rack 
+UJ  172.16.8.76   30.43 KiB   16      ?                 f658ff8f-83e8-42cb-b003-553bac79acfc  rack1
+UN  172.16.8.31   109.41 KiB  16      100.0%            87406085-dde2-4f10-975a-4573b44f543d  rack1
+UN  172.16.8.113  109.33 KiB  16      100.0%            f3d3a20a-0ec6-4b10-a113-b1cefafcd4c7  rack1
+
+
+D:\general_2\cassandra\cluster\node3-ashwin>docker exec -it cassandra3  bash           
+root@cassandra3:/# nodetool ring
+
+Datacenter: dc1
+==========
+Address            Rack        Status State   Load            Owns                Token                                       
+                                                                                  9174448773928762720                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -9036025359570666863                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -8582505775132834127                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -8209942900110437354                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -7971684369797603465                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -7564654370390407111                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -7071816360720542362                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -6746982437778056317                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -6151680068817657066                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -5671226556552476777                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -5239900631765459678                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -4935310863841583136                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -4525605167367798685                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -4274615739304671037                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -3855938056393981479                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -3408366716496101091                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -3105660816125656657                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -2612418050713389505                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -2056537015796465569                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -1645053807634854007                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -1120623843004950149                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -704986183433310269                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -336642991806534951                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -55049255120955369                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              506694163238670875                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              904017015587383666                          
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1295837972197729098                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              1563974040576087927                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1928821795670863221                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              2162437731532826753                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              2542119493092202003                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              2906712652064351885                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3196738378208231120                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3623024879489360510                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4054036360420028593                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              4320753793915789131                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4720967109340969429                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              4973226706064038393                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              5416795694150727420                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              5778523794031017987                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              6030603222992996610                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              6508092804842939679                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7020962108711150140                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              7352469452334101437                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7847808565449263410                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              8152298122995231719                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              8512317267626521484                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              8792737682236684675                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              9174448773928762720                         
+
+  Warning: "nodetool ring" is used to output all the tokens of a node.
+  To view status related info of a node use "nodetool status" instead.
+
+
+root@cassandra3:/# nodetool ring
+
+Datacenter: dc1
+==========
+Address            Rack        Status State   Load            Owns                Token                                       
+                                                                                  9174448773928762720                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -9036025359570666863                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -8582505775132834127                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -8209942900110437354                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -7971684369797603465                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -7564654370390407111                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -7071816360720542362                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -6746982437778056317                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -6151680068817657066                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -5671226556552476777                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -5239900631765459678                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -4935310863841583136                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -4525605167367798685                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -4274615739304671037                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -3855938056393981479                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -3408366716496101091                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -3105660816125656657                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -2612418050713389505                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -2056537015796465569                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -1645053807634854007                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -1120623843004950149                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -704986183433310269                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -336642991806534951                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -55049255120955369                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              506694163238670875                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              904017015587383666                          
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1295837972197729098                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              1563974040576087927                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1928821795670863221                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              2162437731532826753                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              2542119493092202003                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              2906712652064351885                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3196738378208231120                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3623024879489360510                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4054036360420028593                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              4320753793915789131                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4720967109340969429                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              4973226706064038393                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              5416795694150727420                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              5778523794031017987                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              6030603222992996610                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              6508092804842939679                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7020962108711150140                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              7352469452334101437                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7847808565449263410                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              8152298122995231719                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              8512317267626521484                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              8792737682236684675                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              9174448773928762720                         
+
+  Warning: "nodetool ring" is used to output all the tokens of a node.
+  To view status related info of a node use "nodetool status" instead.
+
+
+  root@cassandra3:/# node status
+bash: node: command not found
+root@cassandra3:/# nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address       Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.16.8.76   70.25 KiB   16      76.0%             f658ff8f-83e8-42cb-b003-553bac79acfc  rack1
+UN  172.16.8.31   109.41 KiB  16      64.7%             87406085-dde2-4f10-975a-4573b44f543d  rack1
+UN  172.16.8.113  114.39 KiB  16      59.3%             f3d3a20a-0ec6-4b10-a113-b1cefafcd4c7  rack1
+
+root@cassandra3:/# cls
+bash: cls: command not found
+root@cassandra3:/# exit
+exit
+
+D:\general_2\cassandra\cluster\node3-ashwin>docker exec -it cassandra3 bash
+root@cassandra3:/# nodetool status
+Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address       Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.16.8.76   70.25 KiB   16      76.0%             f658ff8f-83e8-42cb-b003-553bac79acfc  rack1
+UN  172.16.8.31   109.41 KiB  16      64.7%             87406085-dde2-4f10-975a-4573b44f543d  rack1
+UN  172.16.8.113  114.39 KiB  16      59.3%             f3d3a20a-0ec6-4b10-a113-b1cefafcd4c7  rack1
+
+root@cassandra3:/# nodetool ring
+
+Datacenter: dc1
+==========
+Address            Rack        Status State   Load            Owns                Token                                       
+                                                                                  9174448773928762720                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -9036025359570666863                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -8582505775132834127                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -8209942900110437354                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -7971684369797603465                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -7564654370390407111                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -7071816360720542362                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -6746982437778056317                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -6151680068817657066                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -5671226556552476777                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -5239900631765459678                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -4935310863841583136                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -4525605167367798685                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -4274615739304671037                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -3855938056393981479                        
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -3408366716496101091                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -3105660816125656657                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -2612418050713389505                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -2056537015796465569                        
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -1645053807634854007                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -1120623843004950149                        
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              -704986183433310269                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              -336642991806534951                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              -55049255120955369                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              506694163238670875                          
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              904017015587383666                          
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1295837972197729098                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              1563974040576087927                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              1928821795670863221                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              2162437731532826753                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              2542119493092202003                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              2906712652064351885                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3196738378208231120                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              3623024879489360510                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4054036360420028593                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              4320753793915789131                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              4720967109340969429                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              4973226706064038393                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              5416795694150727420                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              5778523794031017987                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              6030603222992996610                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              6508092804842939679                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7020962108711150140                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              7352469452334101437                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              7847808565449263410                         
+172.16.8.113       rack1       Up     Normal  114.39 KiB      59.34%              8152298122995231719                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              8512317267626521484                         
+172.16.8.31        rack1       Up     Normal  109.41 KiB      64.66%              8792737682236684675                         
+172.16.8.76        rack1       Up     Normal  70.25 KiB       75.99%              9174448773928762720                         
+
+  Warning: "nodetool ring" is used to output all the tokens of a node.
+  To view status related info of a node use "nodetool status" instead.
+
+
+  root@cassandra3:/# nodetool info
+ID                     : f3d3a20a-0ec6-4b10-a113-b1cefafcd4c7
+Gossip active          : true
+Native Transport active: true
+Load                   : 114.39 KiB
+Generation No          : 1786085664
+Uptime (seconds)       : 2104
+Heap Memory (MB)       : 87.15 / 499.25
+Off Heap Memory (MB)   : 0.00
+Data Center            : dc1
+Rack                   : rack1
+Exceptions             : 0
+Key Cache              : entries 12, size 1.05 KiB, capacity 24 MiB, 105 hits, 124 requests, 0.847 recent hit rate, 14400 save period in seconds
+Row Cache              : entries 0, size 0 bytes, capacity 0 bytes, 0 hits, 0 requests, NaN recent hit rate, 0 save period in seconds
+Counter Cache          : entries 0, size 0 bytes, capacity 12 MiB, 0 hits, 0 requests, NaN recent hit rate, 7200 save period in seconds
+Network Cache          : size 8 MiB, overflow size: 0 bytes, capacity 31 MiB
+Percent Repaired       : 100.0%
+Token                  : (invoke with -T/--tokens to see all 16 tokens)
+root@cassandra3:/# 
