@@ -1,47 +1,51 @@
-# Learning Cassandra — A Data Science Team's Data Engineering Detour
+# Apache Cassandra — Distributed Systems Deep Dive
 
-Three of us — Ashwin, Naresh, and Mohan — work as a data
-science team. As part of prepping for a move into data engineering, we picked
-Apache Cassandra as a deep dive: a wide-column, peer-to-peer distributed
-database that's a staple of data engineering interviews and production
-systems, and a good vehicle for actually understanding distributed-systems
-concepts (replication, consistency, gossip, failure handling) instead of just
-reading about them.
+A hands-on study of Apache Cassandra, built around a real multi-node cluster
+rather than a single local instance. The goal was to understand distributed
+database internals — replication, consistency, gossip, failure handling — by
+operating them directly instead of just reading about them.
 
-This repo is the record of that: what we learned, how we set it up, and a
-small tool we built to watch the cluster's internals live.
-
-## What's here
+## What's in this repo
 
 | Folder | What it is |
 |---|---|
-| [`learning-roadmap.md`](./learning-roadmap.md) | The 35-module curriculum we worked through, architecture to internals |
-| [`cluster/`](./cluster/) | Docker Compose configs for a **real 3-node cluster across our 3 machines** — not 3 containers on one laptop |
-| [`capstone/`](./capstone/) | [`cassandra-top`](./capstone/README.md) — a terminal dashboard we built to watch the cluster's node status, ring, and failures live |
-| [`GUIDE.md`](./GUIDE.md) | Step-by-step: how to reproduce this setup and work through it yourself |
-| `demo/` | Evidence from our failure/consistency testing |
+| [`learning-roadmap.md`](./learning-roadmap.md) | A 35-module curriculum covering Cassandra from CQL basics through storage-engine internals |
+| [`cluster/`](./cluster/) | Docker Compose configs for a 3-node Cassandra cluster running across 3 separate physical machines on the same LAN |
+| [`capstone/`](./capstone/) | [`cassandra-top`](./capstone/README.md) — a terminal dashboard built from scratch to monitor cluster status, ring topology, and node health live |
+| [`GUIDE.md`](./GUIDE.md) | Step-by-step instructions to reproduce the full setup |
+| [`cassandra-deep-dive-guide.md`](./cassandra-deep-dive-guide.md) | Reference notes on Cassandra's architecture and storage engine |
+| `demo/` | Logs and evidence from failure and consistency-level testing |
 
-## Why a 3-machine cluster, not 3 containers
+## Why a real multi-machine cluster
 
-Distributed systems concepts — gossip protocol, hinted handoff, quorum
-consistency, replica failure — are easy to read about and easy to fake with
-containers on one host. Running one Cassandra node per person, on three
-separate physical machines on the same LAN, joined into one cluster, meant
-that killing a node meant killing an actual separate machine's process. The
-failure and consistency-level testing in this repo is against a real
-distributed system, not a simulation of one.
+Concepts like the gossip protocol, hinted handoff, quorum consistency, and
+replica failure are easy to read about and easy to fake with containers
+co-located on one host. Running one Cassandra node per machine, joined into
+a single cluster over the LAN, means that stopping a node stops an actual
+separate machine's process — so the failure and consistency-level testing
+here is against a genuinely distributed system, not a simulation of one.
 
-## The approach
+## What I built
 
-1. Worked through the [roadmap](./learning-roadmap.md) module by module: CQL
-   basics and data modeling first, then the storage engine and cluster
-   internals (write path, read path, SSTables, compaction, repair, gossip).
-2. Stood up the [3-node cluster](./cluster/) for real, one node per machine.
-3. Built [`cassandra-top`](./capstone/) to watch it — node up/down, ring
-   token ownership, reachability — refreshed live in a terminal.
-4. Used the dashboard to run and observe a failure scenario: stop a node,
-   watch gossip mark it down, test read behavior at different consistency
-   levels, restart it, watch repair.
+1. **Worked through Cassandra systematically** — starting with CQL, data
+   modeling, and CRUD operations, then moving into the storage engine
+   (write path, read path, SSTables, commit log, compaction, tombstones,
+   repair) and finally cluster internals (gossip, hinted handoff, token
+   distribution, consistency levels).
+2. **Stood up a real 3-node cluster** using Docker Compose, with each node
+   running on its own physical machine and joined into a single ring over
+   the LAN — configured via `.env`-driven broadcast/seed addressing so each
+   node advertises its real network identity.
+3. **Built `cassandra-top`**, a terminal dashboard that polls the cluster's
+   own metadata through the Python driver's control connection and
+   displays node status, datacenter/rack, token ownership, and reachability
+   latency, refreshing live — no web server, just a `top`/`htop`-style view
+   of the ring itself.
+4. **Ran failure and consistency testing** against the live cluster: killing
+   a node and watching gossip mark it down in the dashboard, comparing read
+   behavior at `ONE` / `QUORUM` / `ALL` consistency with a node down,
+   restarting the node, and confirming it caught up via repair.
 
-See [`GUIDE.md`](./GUIDE.md) for the full walkthrough if you want to
-reproduce or learn from this yourself.
+See [`GUIDE.md`](./GUIDE.md) for the full walkthrough, or
+[`capstone/README.md`](./capstone/README.md) for details on the monitoring
+tool.
